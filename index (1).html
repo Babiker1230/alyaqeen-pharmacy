@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="صيدلية اليقين - تندلتي، ولاية النيل الأبيض، السودان">
+  <title>صيدلية اليقين | AL YAQEEN PHARMACY</title>
+  <style>
+    :root{--green:#08783e;--dark:#064d2b;--lime:#b5df55;--bg:#f5faf6;--ink:#173326}
+    *{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+    header{background:linear-gradient(120deg,var(--dark),var(--green));color:#fff;padding:22px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    .brand h1{margin:0;font-size:25px}.brand p{margin:5px 0 0;color:#e0f4e6;font-size:13px}
+    nav{display:flex;gap:10px;flex-wrap:wrap}nav a{color:#fff;text-decoration:none;padding:9px 12px;border-radius:20px}nav a:hover{background:#ffffff22}
+    .hero{padding:45px 5%;background:linear-gradient(135deg,#e8f7ec,#fff);display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:25px}
+    .hero h2{font-size:clamp(27px,4vw,42px);color:var(--dark);margin:0 0 12px}.hero p{line-height:1.9;max-width:650px}
+    .hero-mark{background:#fff;border:2px solid #d9efdf;border-radius:28px;padding:24px;text-align:center;color:var(--green);font-size:65px;box-shadow:0 10px 30px #064d2b12}
+    .btn{border:0;background:var(--green);color:white;padding:12px 20px;border-radius:10px;cursor:pointer;font-weight:bold}.btn:hover{background:var(--dark)}
+    main{max-width:1150px;margin:auto;padding:30px 5%}.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    .section-title h2{color:var(--dark)}input,select,textarea{font:inherit;padding:12px;border:1px solid #cbdccf;border-radius:10px;background:#fff}
+    #search{width:min(100%,330px)}.categories{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0 22px}
+    .chip{border:1px solid #b8d8c1;background:#fff;color:var(--dark);padding:9px 14px;border-radius:20px;cursor:pointer}.chip.active{background:var(--green);color:#fff}
+    .products{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.product{background:#fff;border:1px solid #e0ece3;border-radius:16px;padding:17px;box-shadow:0 5px 18px #12331a08}
+    .product .emoji{font-size:34px}.product h3{margin:8px 0}.product p{color:#607568;line-height:1.7;font-size:14px;min-height:45px}
+    .product-foot{display:flex;justify-content:space-between;align-items:center;gap:8px}.price{font-weight:bold;color:var(--dark)}
+    .notice{background:#fff8e7;border:1px solid #f0d99c;padding:14px;border-radius:12px;line-height:1.8;margin:22px 0}
+    .cart{background:#fff;border:1px solid #dce9df;border-radius:16px;padding:18px;margin-top:30px}.cart-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #edf2ee}
+    .cart-row button{border:0;background:#fbe9e9;color:#a12b2b;border-radius:7px;padding:5px 9px;cursor:pointer}
+    .contact{display:grid;grid-template-columns:1fr 1fr;gap:16px}.contact>div{background:#fff;padding:18px;border:1px solid #e0ece3;border-radius:14px;line-height:1.9}
+    footer{margin-top:35px;background:#063d24;color:#fff;text-align:center;padding:25px 15px;line-height:1.9}footer small{color:#d5e9da}
+    @media(max-width:760px){.hero{grid-template-columns:1fr}.hero-mark{font-size:48px}.products{grid-template-columns:repeat(2,1fr)}.contact{grid-template-columns:1fr}}
+    @media(max-width:480px){.products{grid-template-columns:1fr}header{align-items:flex-start}.brand h1{font-size:21px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="brand"><h1>💚 صيدلية اليقين</h1><p>AL YAQEEN PHARMACY</p></div>
+  <nav><a href="#home">الرئيسية</a><a href="#products">الأدوية</a><a href="#cart">السلة</a><a href="#contact">تواصل معنا</a></nav>
+</header>
+
+<section class="hero" id="home">
+  <div>
+    <h2>صحتك أولويتنا</h2>
+    <p>مرحباً بكم في صيدلية اليقين. تصفحوا أقسام المنتجات، أضيفوا احتياجاتكم إلى السلة، ثم تواصلوا مع الصيدلية لتأكيد التوفر والسعر وطريقة الاستلام.</p>
+    <a href="#products"><button class="btn">تصفح المنتجات</button></a>
+  </div>
+  <div class="hero-mark" aria-label="رمز الصيدلية">✚<div style="font-size:20px;font-weight:bold;margin-top:10px">AL YAQEEN</div><div style="font-size:14px">PHARMACY</div></div>
+</section>
+
+<main>
+  <section id="products">
+    <div class="section-title"><h2>الأدوية والمنتجات</h2><input id="search" type="search" placeholder="ابحث عن منتج أو قسم..." oninput="renderProducts()"></div>
+    <div class="categories" id="categories"></div>
+    <div class="products" id="productsList"></div>
+    <div class="notice"><strong>تنبيه صحي:</strong> المنتجات والأسعار المعروضة هنا أمثلة تجريبية وليست قائمة مخزون مؤكدة. يرجى سؤال الصيدلي عن التوفر والجرعة المناسبة. الأدوية التي تتطلب وصفة لا تُصرف إلا وفق وصفة طبية والضوابط المعمول بها.</div>
+  </section>
+
+  <section class="cart" id="cart">
+    <div class="section-title"><h2>🛒 سلة الطلبات</h2><button class="btn" onclick="clearCart()">إفراغ السلة</button></div>
+    <div id="cartItems">السلة فارغة حالياً.</div>
+    <h3 id="total">الإجمالي: 0 جنيه</h3>
+    <p><label for="customerName">اسم العميل</label><br><input id="customerName" placeholder="اكتب اسمك" style="width:100%;margin-top:7px"></p>
+    <p><label for="customerAddress">منطقة/عنوان الاستلام</label><br><input id="customerAddress" placeholder="اكتب المنطقة أو العنوان" style="width:100%;margin-top:7px"></p>
+    <button class="btn" onclick="prepareOrder()">تجهيز رسالة الطلب</button>
+    <textarea id="orderMessage" rows="6" readonly placeholder="ستظهر تفاصيل طلبك هنا بعد الضغط على الزر." style="width:100%;margin-top:12px"></textarea>
+    <button class="btn" onclick="copyOrder()">نسخ تفاصيل الطلب</button>
+    <p style="font-size:13px;color:#607568">رقم واتساب الصيدلية سيُضاف لاحقاً؛ حالياً يمكنك نسخ تفاصيل الطلب وإرسالها عند توفر الرقم.</p>
+  </section>
+
+  <section id="contact" style="margin-top:32px">
+    <h2>معلومات الصيدلية</h2>
+    <div class="contact">
+      <div><strong>📍 العنوان</strong><br>تندلتي، ولاية النيل الأبيض، السودان<br><strong>📞 الهاتف والواتساب</strong><br>سيُضاف لاحقاً</div>
+      <div><strong>🕒 ساعات العمل</strong><br>يرجى التواصل مع الصيدلية لمعرفة ساعات العمل.<br><strong>📄 الترخيص</strong><br>تُضاف بيانات الترخيص الرسمية بعد إدخالها والتحقق منها.</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong>صيدلية اليقين | AL YAQEEN PHARMACY</strong><br>
+  تندلتي - ولاية النيل الأبيض - السودان<br>
+  <small>بإشراف: محمد شندي</small><br>
+  <small>Designed &amp; Developed by بكري مرتضي احمد علي</small><br>
+  <small>© 2026 جميع الحقوق محفوظة</small>
+</footer>
+
+<script>
+const products = [
+  {id:1,name:"مسكن ألم (مثال)",category:"المسكنات",description:"قسم المسكنات وخافضات الحرارة. اسأل الصيدلي عن المنتج المناسب.",price:0,emoji:"💊"},
+  {id:2,name:"فيتامينات (مثال)",category:"الفيتامينات",description:"منتجات الفيتامينات والمكملات الغذائية.",price:0,emoji:"🧴"},
+  {id:3,name:"منتجات البرد (مثال)",category:"البرد والزكام",description:"منتجات مخصصة لأعراض البرد والزكام.",price:0,emoji:"🤧"},
+  {id:4,name:"عناية بالبشرة (مثال)",category:"العناية بالبشرة",description:"منتجات العناية بالبشرة والنظافة الشخصية.",price:0,emoji:"🧼"},
+  {id:5,name:"مستلزمات طبية (مثال)",category:"المستلزمات الطبية",description:"مستلزمات الإسعافات الأولية والرعاية المنزلية.",price:0,emoji:"🩹"},
+  {id:6,name:"منتجات الأطفال (مثال)",category:"الأطفال",description:"منتجات العناية بالأطفال والأم والطفل.",price:0,emoji:"🍼"}
+];
+let selectedCategory="الكل";
+let cart=[];
+const categories=["الكل",...new Set(products.map(p=>p.category))];
+function renderCategories(){
+  document.getElementById("categories").innerHTML=categories.map(c=>`<button class="chip ${c===selectedCategory?"active":""}" onclick="selectedCategory='${c}';renderCategories();renderProducts()">${c}</button>`).join("");
+}
+function renderProducts(){
+  const q=document.getElementById("search").value.trim().toLowerCase();
+  const list=products.filter(p=>(selectedCategory==="الكل"||p.category===selectedCategory)&&(p.name+" "+p.category).toLowerCase().includes(q));
+  document.getElementById("productsList").innerHTML=list.length?list.map(p=>`<article class="product"><div class="emoji">${p.emoji}</div><h3>${p.name}</h3><p>${p.description}</p><div class="product-foot"><span class="price">السعر يحدد من الصيدلية</span><button class="btn" onclick="addToCart(${p.id})">أضف للسلة</button></div></article>`).join(""):"لا توجد نتائج مطابقة.";
+}
+function addToCart(id){const item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({id,qty:1});renderCart();}
+function removeFromCart(id){cart=cart.filter(x=>x.id!==id);renderCart();}
+function clearCart(){cart=[];renderCart();document.getElementById("orderMessage").value="";}
+function renderCart(){
+ const box=document.getElementById("cartItems");
+ box.innerHTML=cart.length?cart.map(x=>{const p=products.find(y=>y.id===x.id);return `<div class="cart-row"><span>${p.name} × ${x.qty}</span><button onclick="removeFromCart(${x.id})">حذف</button></div>`}).join(""):"السلة فارغة حالياً.";
+ document.getElementById("total").textContent="الإجمالي: يُحدد بعد تأكيد الأسعار من الصيدلية";
+}
+function prepareOrder(){
+ if(!cart.length){alert("أضف منتجاً واحداً على الأقل إلى السلة.");return;}
+ const name=document.getElementById("customerName").value.trim();
+ const address=document.getElementById("customerAddress").value.trim();
+ if(!name||!address){alert("يرجى كتابة الاسم والمنطقة/العنوان.");return;}
+ const lines=cart.map(x=>{const p=products.find(y=>y.id===x.id);return `- ${p.name}، الكمية: ${x.qty}`});
+ document.getElementById("orderMessage").value=`طلب جديد - صيدلية اليقين\nالاسم: ${name}\nالعنوان: ${address}\nالمنتجات:\n${lines.join("\n")}\nيرجى تأكيد التوفر والسعر قبل تجهيز الطلب.`;
+}
+async function copyOrder(){
+ const t=document.getElementById("orderMessage").value;
+ if(!t){alert("جهّز تفاصيل الطلب أولاً.");return;}
+ try{await navigator.clipboard.writeText(t);alert("تم نسخ تفاصيل الطلب.");}
+ catch(e){document.getElementById("orderMessage").select();alert("حدد النص وانسخه يدوياً.");}
+}
+renderCategories();renderProducts();renderCart();
+</script>
+</body>
+</html>
